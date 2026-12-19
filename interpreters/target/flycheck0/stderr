@@ -1,4 +1,0 @@
-    Checking interpreters v0.1.0 (C:\Users\juder\lox\interpreters)
-error: could not compile `interpreters` (bin "interpreters") due to 4 previous errors
-warning: build failed, waiting for other jobs to finish...
-error: could not compile `interpreters` (bin "interpreters" test) due to 4 previous errors
