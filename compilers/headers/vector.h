@@ -16,3 +16,8 @@ void VecInitWithCapacity(size_t elementSize, ElementFreeFn elementFreeFn, size_t
 bool VecClear(Vector *vec);
 bool VecDestroy(Vector *vec);
 void *VecGet(size_t index, Vector *vec);
+bool VecRemove(size_t index, Vector *vec);
+bool VecPop(Vector *vec, void *out);
+bool VecShrink(Vector *vec);
+bool VecGrow(Vector *vec);
+bool VecReserve(size_t newCapacity, Vector *vec);

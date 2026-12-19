@@ -2,6 +2,7 @@
 #include "headers/debug.h"
 #include <assert.h>
 #include <stdlib.h>
+#include <string.h>
 
 void VecInit(size_t elementSize, ElementFreeFn elementFreeFn, Vector *out) {
     if (out == NULL || elementSize == 0) {
@@ -56,4 +57,36 @@ bool VecDestroy(Vector *vec) {
 void *VecGet(size_t index, Vector *vec) {
     assert(vec != NULL && index < vec->length);
     return ((char *)vec->data) + (index * vec->elementSize);
+}
+
+bool VecPush(void *item, Vector *vec) {
+    if (vec == NULL) {
+        return false;
+    }
+    return true;
+}
+
+bool VecShrink(Vector *vec) {}
+bool VecGrow(Vector *vec) {}
+bool VecReserve(size_t newCapacity, Vector *vec) {}
+
+bool VecPop(Vector *vec, void *out) {
+    if (vec == NULL || out == NULL) {
+        return false;
+    }
+    void *item = VecGet(vec->length - 1, vec);
+    memmove(out, item, vec->elementSize);
+    if (!VecRemove(vec->length - 1, vec)) {
+        DEBUG_PRINT("Removing from vector failed\n");
+        return false;
+    }
+    return true;
+}
+
+// TODO: IMEPLEMENT STILL
+bool VecRemove(size_t index, Vector *vec) {
+    if (vec == NULL) {
+        return false;
+    }
+    return true;
 }
