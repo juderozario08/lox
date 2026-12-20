@@ -5,9 +5,14 @@ use std::{
 };
 
 fn run(source: &str) {
+    // TODO: Implement token and scanner later
     for token in source.split_whitespace() {
         println!("{}", token);
     }
+}
+
+fn error(line: usize, message: &str) {
+    println!("[line {}] Error{}: {}", line, "", message);
 }
 
 fn run_file(path: &str) {
@@ -62,7 +67,7 @@ fn main() {
         match run_prompt() {
             Ok(_) => {}
             Err(e) => {
-                println!("Something went wrong! {}", e);
+                eprintln!("Something went wrong! {}", e);
                 exit(64);
             }
         };
