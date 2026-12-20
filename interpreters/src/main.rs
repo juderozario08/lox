@@ -3,6 +3,7 @@ use std::{
     io::{self, BufRead, Write},
     process::exit,
 };
+mod scanner;
 
 fn run(source: &str) {
     // TODO: Implement token and scanner later
